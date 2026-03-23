@@ -1,0 +1,50 @@
+main.py
+# Simple Quiz Game
+# This program asks the user several questions and calculates the score
+
+# Variables of different types
+user_name = "Player"   # str
+score = 0              # int
+average_score = 0.0    # float
+game_running = True    # bool
+
+# Dictionary storing quiz questions and answers
+quiz_questions = {
+    "What programming language is used in this course?": "python",
+    "What company created React?": "facebook",
+    "What language is commonly used for web pages?": "html"
+}
+
+# Function to check if the answer is correct
+def check_answer(user_answer, correct_answer):
+    if user_answer.lower() == correct_answer:
+        return True
+    else:
+        return False
+
+
+print("Welcome to the Python Quiz Game!")
+
+# Loop through each question
+for question, answer in quiz_questions.items():
+    
+    try:
+        user_input = input(f"{question} ")
+
+        # Check answer using the function
+        if check_answer(user_input, answer):
+            print("Correct!")
+            score += 1
+        else:
+            print("Wrong answer.")
+
+    except Exception as e:
+        print("Something went wrong. Please try again.")
+
+# Calculate average score
+total_questions = len(quiz_questions)
+average_score = score / total_questions
+
+# Display result using f-string
+print(f"\nYou answered {score} out of {total_questions} questions correctly.")
+print(f"Your average score is {average_score:.2f}")
